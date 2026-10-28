@@ -1,0 +1,113 @@
+## Start
+
+Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until it is healthy. Sentia runs
+the PostgreSQL server that holds Visia's `lunavisia` database, serves the models,
+and creates the shared `luna_sentia_network` every Luna app joins. Visia has no
+database of its own: started before Sentia is healthy, it cannot reach its
+data and keeps restarting until it can.
+
+```sh
+cd ../Luna_Sentia
+docker compose up -d --wait postgres ollama adminer
+docker compose run --rm postgres-init   # creates the lunavisia role and database
+docker compose ps                       # postgres and ollama must show (healthy)
+```
+
+See [Is Sentia healthy?](https://github.com/pranjallk1995/Luna_Sentia#is-sentia-healthy) if they do not.
+
+To start Sentia and every Luna app together, with or without Compose Watch, use
+`../luna.sh start [--watch]`; see the
+[Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
+
+Create a private `.env`:
+
+```dotenv
+# Must equal LUNAVISIA_DB_PASSWORD in Luna_Sentia/.env
+POSTGRES_PASSWORD=replace-with-a-private-database-password
+VISION_MODEL=qwen3-vl:8b-instruct
+LUNAVISIA_PUBLIC_BASE_URL=
+LUNAVISIA_API_TOKEN=replace-with-a-random-value-of-at-least-32-characters
+LUNAVISIA_ALLOWED_EMAILS=you@example.com
+```
+
+`LUNAVISIA_API_TOKEN` is a shared secret between the UI and the MCP server, not a key issued by any service. Generate your own random value of at least 32 characters:
+
+```sh
+openssl rand -hex 32
+```
+
+Separate multiple emails with commas. `LUNAVISIA_PUBLIC_BASE_URL` is optional;
+`MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18000`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
+leave it blank when stable public image URLs are not needed.
+
+### Sign-in
+
+Visia signs people in through Luna Sentia's single sign-on: one Google sign-in at
+Sentia opens every Luna app, and **Sign out** in any app signs out of all of them.
+Visia needs no Google client of its own. Set in `.env`:
+
+- `LUNA_SSO_URL`: Sentia's public sign-on address (`SENTIA_AUTH_PUBLIC_URL` in
+  Sentia's `.env`), for example `https://auth.lunaapps.fyi`.
+- `LUNA_SSO_INTERNAL_URL`: `http://luna-sentia-auth:8000`, where Visia checks
+  sessions over `luna_sentia_network`.
+- `LUNAVISIA_ALLOWED_EMAILS`: the accounts allowed into Visia, checked
+  after Sentia confirms who is signed in.
+
+Sentia's auth service must be healthy before Visia can sign anyone in; see
+[Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on) for its setup.
+
+Start Luna Visia:
+
+```sh
+docker compose up --build
+```
+
+Open:
+
+- UI: <http://127.0.0.1:18501>
+- Service health: <http://127.0.0.1:18000/health>
+- Favicon and icons: <http://127.0.0.1:18000/favicon.ico> and `/icons/icon-{48,96,192,512}.png`; the 48 and 96 px icons are also embedded in the MCP `initialize` server info so connector clients such as Claude can show them.
+- MCP endpoint: <http://127.0.0.1:18000/mcp>
+
+The example keeps these development defaults:
+
+| Setting | Default |
+| --- | --- |
+| Database | `lunavisia` |
+| Username | `lunavisia` |
+| Password | `lunavisia-dev` |
+| Database host inside Docker | `luna-sentia-db` |
+
+The API token and Google-account allowlist have no defaults and must be set in
+`.env` before Compose starts the application.
+
+Docker is not started automatically by repository setup or validation.
+
+Luna Sentia pulls the vision model; make sure `VISION_MODEL` is listed in
+Sentia's `SENTIA_MODELS`. Open Luna Visia at
+<http://127.0.0.1:18501>. After signing in with an allowlisted Google account,
+the Hidden Images tab opens directly without another password or PIN prompt.
+
+Check GPU use while analysis is active:
+
+```sh
+docker compose -f ../Luna_Sentia/docker-compose.yaml exec ollama ollama ps
+nvidia-smi
+```
+
+If NVIDIA passthrough is unavailable, remove `gpus: all` from the Ollama service in Luna Sentia to use the CPU fallback. Captioning will still work but will be slower.
+
+## Codex MCP configuration (optional)
+
+Add the following to the Codex `config.toml` in `.codex` directory in root:
+
+```toml
+[mcp_servers.lunavisia]
+url = "http://127.0.0.1:18000/mcp"
+enabled = true
+required = false
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+```
+
+A task that was already open before a new tool was added may need to be reloaded or reopened for tool discovery.
