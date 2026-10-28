@@ -1,10 +1,10 @@
-**[Luna Visia](Home)**
+**[Luna Visia](https://github.com/pranjallk1995/Luna_Visia/wiki)**
 
-- [Getting Started](Getting-Started)
-- [Architecture](Architecture)
-- [MCP tools](MCP-Tools)
-- [Operations](Operations)
-- [Development](Development)
+- [Getting Started](https://github.com/pranjallk1995/Luna_Visia/wiki/Getting-Started)
+- [Architecture](https://github.com/pranjallk1995/Luna_Visia/wiki/Architecture)
+- [MCP tools](https://github.com/pranjallk1995/Luna_Visia/wiki/MCP-Tools)
+- [Operations](https://github.com/pranjallk1995/Luna_Visia/wiki/Operations)
+- [Development](https://github.com/pranjallk1995/Luna_Visia/wiki/Development)
 
 **Luna apps**
 

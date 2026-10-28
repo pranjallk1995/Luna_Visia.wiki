@@ -15,7 +15,7 @@ searchable tags, and stores that metadata in PostgreSQL. FastMCP makes the index
 collection available to AI assistants of your choice (ChatGPT here) for fast search and safe image-management
 operations without repeatedly opening every original image.
 
-> **Requires Luna Sentia, running and healthy:** Luna Visia keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](Getting-Started#start). Sentia also serves the model: Visia uses `qwen3-vl:8b-instruct` by default, a download larger than 6 GB that needs an NVIDIA GPU with at least 8 GB of VRAM in Sentia's default configuration; see [Vision model](Architecture#vision-model) to choose another model.
+> **Requires Luna Sentia, running and healthy:** Luna Visia keeps its data in Luna Sentia's PostgreSQL (`luna-sentia-db`) and joins Sentia's `luna_sentia_network`; it has no database of its own. Start [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia) first and wait until its `postgres` and `ollama` services report healthy, as described under [Start](https://github.com/pranjallk1995/Luna_Visia/wiki/Getting-Started#start). Sentia also serves the model: Visia uses `qwen3-vl:8b-instruct` by default, a download larger than 6 GB that needs an NVIDIA GPU with at least 8 GB of VRAM in Sentia's default configuration; see [Vision model](https://github.com/pranjallk1995/Luna_Visia/wiki/Architecture#vision-model) to choose another model.
 
 <p align="center">
   <img src="https://github.com/pranjallk1995/Luna_Visia/raw/main/docs/assets/luna-visia-ai-assistant.png" alt="AI assistant querying Luna Visia alongside its image gallery" width="900">
@@ -91,8 +91,8 @@ through natural-language requests.
 
 ## In this wiki
 
-- [Getting Started](https://github.com/pranjallk1995/Luna_Visia/blob/main/Getting-Started)
-- [Architecture](https://github.com/pranjallk1995/Luna_Visia/blob/main/Architecture)
-- [MCP tools](https://github.com/pranjallk1995/Luna_Visia/blob/main/MCP-Tools)
-- [Operations](https://github.com/pranjallk1995/Luna_Visia/blob/main/Operations)
-- [Development](https://github.com/pranjallk1995/Luna_Visia/blob/main/Development)
+- [Getting Started](https://github.com/pranjallk1995/Luna_Visia/wiki/Getting-Started)
+- [Architecture](https://github.com/pranjallk1995/Luna_Visia/wiki/Architecture)
+- [MCP tools](https://github.com/pranjallk1995/Luna_Visia/wiki/MCP-Tools)
+- [Operations](https://github.com/pranjallk1995/Luna_Visia/wiki/Operations)
+- [Development](https://github.com/pranjallk1995/Luna_Visia/wiki/Development)
