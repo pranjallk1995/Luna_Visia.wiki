@@ -4,7 +4,7 @@
 
 ![Luna ecosystem architecture](https://github.com/pranjallk1995/Luna_Visia/raw/main/docs/assets/luna-ecosystem.svg)
 
-Every Luna app is a Streamlit UI plus a FastMCP service on Luna Sentia's
+Luna Visia is a React UI plus a FastMCP service on Luna Sentia's
 `luna_sentia_network`: its data lives in Sentia's PostgreSQL, people sign in
 through Sentia's `auth`, and model calls go to Sentia's Ollama. Orange lines are
 Visia image URLs that other apps use: food images for Vita, room images for
@@ -16,7 +16,7 @@ beats of the track Vibia plays, which Lumia's lights follow.
 
 | Component | Technology | Purpose |
 | --- | --- | --- |
-| UI | Streamlit | Upload, search, galleries, Favorites, downloads, and authenticated hidden-image workflows |
+| UI | React + TypeScript (Vite), served by a Starlette gateway | Upload, search, galleries, Favorites, downloads, and authenticated hidden-image workflows |
 | HTTP and MCP | FastMCP + Starlette routes | Assistant tools plus UI-facing image, metadata, Favorites, and hidden-vault endpoints |
 | Image service | Python + Pillow | Validated ingestion, previews, ZIP delivery, safe file operations, and metadata coordination |
 | Vision | Ollama in Luna Sentia | Local caption and tag generation with `qwen3-vl:8b-instruct` by default |
@@ -28,7 +28,7 @@ beats of the track Vibia plays, which Lumia's lights follow.
 The main service flow is:
 
 ```text
-Streamlit UI or MCP client
+React UI (through its gateway) or MCP client
         -> Luna Visia MCP/API
         -> image volume + PostgreSQL metadata
         -> Luna Sentia Ollama (luna-sentia-ollama) when image content changes

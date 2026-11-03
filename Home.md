@@ -21,12 +21,12 @@ operations without repeatedly opening every original image.
   <img src="https://github.com/pranjallk1995/Luna_Visia/raw/main/docs/assets/luna-visia-ai-assistant.png" alt="AI assistant querying Luna Visia alongside its image gallery" width="900">
 </p>
 
-The Streamlit interface lets you upload, search, view, favorite, download, hide,
+The web interface lets you upload, search, view, favorite, download, hide,
 restore, and delete images. Image data, metadata, and AI models persist in Docker volumes,
 while sign-in-gated hidden images stay separate from normal galleries and searches.
 
 <p align="center">
-  <img src="https://github.com/pranjallk1995/Luna_Visia/raw/main/docs/assets/luna-visia-image-view.png" alt="AI assistant querying Luna Visia alongside its image gallery" width="900">
+  <img src="https://github.com/pranjallk1995/Luna_Visia/raw/main/docs/assets/luna-visia-image-view.png" alt="Luna Visia's full-size image view with the image's description, tags, and details" width="900">
 </p>
 
 An MCP-connected AI assistant can query Luna Visia's filenames, generated captions, and tags,
@@ -50,15 +50,11 @@ Once connected, you can ask ChatGPT to search the vault, inspect image metadata,
 display previews, download selected images, and manage the visible collection
 through natural-language requests.
 
-<p align="center">
-  <img src="https://github.com/pranjallk1995/Luna_Visia/raw/main/docs/assets/chatgpt-mcp-interaction.png" alt="ChatGPT interacting with Luna Visia through MCP" width="760">
-</p>
-
 ## Current features
 
 ### AI-assisted image ingestion
 
-- Upload images through the Streamlit UI or MCP tools.
+- Upload images through the web UI or MCP tools.
 - Generate a concise caption and normalized searchable tags with the local Ollama vision model.
 - Run the vision model and the embedded-provenance check as parallel branches of a LangGraph graph (`mcp/app/services/analysis_graph.py`) that then adds the `ai modified` and `ai info` system tags.
 - Preserve the content hash, source size, analysis model, timestamps, and optional public URL in PostgreSQL.
@@ -84,7 +80,7 @@ through natural-language requests.
 
 ### Local AI and assistant access
 
-- Run MCP/API and Streamlit as one local Docker Compose stack, using the PostgreSQL, Ollama, and Adminer services from Luna Sentia.
+- Run MCP/API and the web UI as one local Docker Compose stack, using the PostgreSQL, Ollama, and Adminer services from Luna Sentia.
 - Expose searchable image operations to compatible assistants through Streamable HTTP MCP.
 - Keep Ollama and PostgreSQL private to the shared Docker network while binding UI and MCP ports to localhost.
 - Use an optional NVIDIA GPU for vision analysis (configured in Luna Sentia), with a slower CPU fallback.
