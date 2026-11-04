@@ -27,7 +27,7 @@ POSTGRES_PASSWORD=replace-with-a-private-database-password
 VISION_MODEL=qwen3-vl:8b-instruct
 LUNAVISIA_PUBLIC_BASE_URL=
 LUNAVISIA_API_TOKEN=replace-with-a-random-value-of-at-least-32-characters
-LUNAVISIA_ALLOWED_EMAILS=you@example.com
+LUNAVISIA_ALLOWED_EMAILS=*
 ```
 
 `LUNAVISIA_API_TOKEN` is a shared secret between the UI and the MCP server, not a key issued by any service. Generate your own random value of at least 32 characters:
@@ -38,7 +38,7 @@ openssl rand -hex 32
 
 `LUNAVISIA_COMPANION_TOKEN` is optional. When it is set, Luna Vita and Luna Vibia can store generated images here, such as food images and cover art. They send it as a bearer token to `POST /api/companion/images`, with one source (`image_url`, `content_base64`, or a chat `file`) plus an optional `name` and `tags`. Visia stores and captions the image, or returns the copy it already has for identical bytes, and answers with its stable `public_url`. Use one random value, set the same in all three apps' `.env` files. Leave it empty to turn the route off.
 
-Separate multiple emails with commas. `LUNAVISIA_PUBLIC_BASE_URL` is optional;
+`*` allows everyone with a Luna account; otherwise separate accounts with commas. `LUNAVISIA_PUBLIC_BASE_URL` is optional;
 `MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18000`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
 leave it blank when stable public image URLs are not needed.
 
@@ -52,8 +52,8 @@ Visia needs no Google client of its own. Set in `.env`:
   Sentia's `.env`), for example `https://auth.lunaapps.fyi`.
 - `LUNA_SSO_INTERNAL_URL`: `http://luna-sentia-auth:8000`, where Visia checks
   sessions over `luna_sentia_network`.
-- `LUNAVISIA_ALLOWED_EMAILS`: the accounts allowed into Visia, checked
-  after Sentia confirms who is signed in.
+- `LUNAVISIA_ALLOWED_EMAILS`: who may use Visia among the people with a Luna account: `*`
+  for everyone, or a comma-separated list. Checked after Sentia confirms who is signed in.
 
 Sentia's auth service must be healthy before Visia can sign anyone in; see
 [Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on) for its setup.
@@ -69,7 +69,7 @@ Open:
 - UI: <http://127.0.0.1:18501>
 - Service health: <http://127.0.0.1:18000/health>
 - Favicon and icons: <http://127.0.0.1:18000/favicon.ico> and `/icons/icon-{48,96,192,512}.png`; the 48 and 96 px icons are also embedded in the MCP `initialize` server info so connector clients such as Claude can show them.
-- MCP endpoint: <http://127.0.0.1:18000/mcp>
+- MCP endpoint: <http://127.0.0.1:18000/mcp> (clients sign in; see Connecting an MCP client)
 
 The example keeps these development defaults:
 
@@ -87,7 +87,7 @@ Docker is not started automatically by repository setup or validation.
 
 Luna Sentia pulls the vision model; make sure `VISION_MODEL` is listed in
 Sentia's `SENTIA_MODELS`. Open Luna Visia at
-<http://127.0.0.1:18501>. After signing in with an allowlisted Google account,
+<http://127.0.0.1:18501>. After signing in,
 the Hidden Images tab opens directly without another password or PIN prompt.
 
 Check GPU use while analysis is active:
@@ -105,7 +105,7 @@ Add the following to the Codex `config.toml` in `.codex` directory in root:
 
 ```toml
 [mcp_servers.lunavisia]
-url = "http://127.0.0.1:18000/mcp"
+url = "https://visia-mcp.example.com/mcp"
 enabled = true
 required = false
 startup_timeout_sec = 20

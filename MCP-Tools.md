@@ -27,6 +27,7 @@ Luna Visia exposes these tools to connected MCP clients:
 - `list_image_metadata` - bulk metadata for searching and classifying many images with an LLM. It pages newest first like `list_images` (`limit`, default 50; follow `next_offset`) or takes an exact `names` batch, listing missing or hidden names under `unavailable`. `detail="summary"` (up to 100 per call) returns each image's name, caption, tags, favorite flag, size, `updated_at`, and `public_url` plus an `embedded` object with format, dimensions, `ai_generated`, `ai_signals`, generator, camera, lens, capture time, software, and GPS when present. `detail="full"` (up to 20 per call) returns the complete `get_image_metadata` output for each image.
 - `update_image_metadata` - update a visible image's caption and/or add or remove tags without replacing the image or re-running vision analysis. Tags must be lowercase: a tag with capital letters is rejected and nothing is changed.
 - `update_images_metadata` - apply caption and tag changes to up to 100 visible images in one call, for example LLM classification results from `list_image_metadata`. Each entry (`name`, optional `caption`, `add_tags`, `remove_tags`) is applied independently and reported under `updated` or `failed`; a capitalized tag anywhere rejects the whole batch with nothing changed.
+- `set_starter_images` - owner only: choose the images everyone starts with; hidden images and favorites are never included.
 - `set_favorite_images` - add or remove visible images from Favorites using exact filenames.
 - `search_images` - search filenames, captions, and tags without opening original images; results include `public_url` and `next_offset`, and `include_preview=true` adds a contact sheet of the first 20 results. `exclude_tags` leaves out images carrying those tags and can be the only filter (`exclude_tags=["ai info"]` finds every image not marked as AI-generated). Tag filters must be lowercase too.
 - `sort_images` - arrange the visible gallery for showcasing: `order="similarity"` saves an order where neighbors look alike, by the cosine similarity of their SigLIP image embeddings, starting from `start` or the newest image. The web gallery, Favorites, and `list_images` follow it. Images added or restored afterwards are slotted in between their most similar neighbors; an occasional full sort tidies the drift. `order="newest"` clears it.
@@ -40,5 +41,6 @@ Images whose embedded metadata says generative AI made them get the `ai info` ta
 
 - `set_public_base_url` - update the optional persisted public base URL and regenerate stored image URLs.
 
-Hidden Images routes are UI-only custom routes protected by the private
-`LUNAVISIA_API_TOKEN`; hidden images are not exposed as MCP tools.
+Hidden Images routes are UI-only. Like every `/api/` route except public, download,
+and upload links, they need the private `LUNAVISIA_API_TOKEN` and name the person in
+`X-Luna-User`. Hidden images are not exposed as MCP tools.

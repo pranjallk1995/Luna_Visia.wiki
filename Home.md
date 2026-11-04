@@ -41,7 +41,7 @@ The main gallery provides filename search, pagination, AI-generated captions and
 tags, full-size viewing, downloads, and deletion controls. Persisted Favorites
 provide a focused collection for images you return to often.
 
-Hidden Images uses the same allowlisted Google OAuth identity as the rest of
+Hidden Images uses the same Google sign-in as the rest of
 the UI and supports adding, viewing, downloading, restoring, searching, and
 deleting images separately.
 
@@ -73,7 +73,7 @@ through natural-language requests.
 ### Favorites and hidden images
 
 - Maintain a persisted Favorites collection for visible images.
-- Protect Hidden Images with the allowlisted Google OAuth UI session.
+- Protect Hidden Images with the signed-in UI session.
 - Authenticate the UI's Hidden Images backend requests with a private service credential.
 - View, edit, download, restore, or permanently delete hidden images through authenticated routes.
 - Exclude hidden images from public galleries, searches, previews, URLs, and MCP tools.
