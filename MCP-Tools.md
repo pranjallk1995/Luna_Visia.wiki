@@ -2,6 +2,10 @@
 
 Luna Visia exposes these tools to connected MCP clients:
 
+### Web UI
+
+- `get_ui_link` - the link to open this app's web UI, to give the user; they sign in with their Luna account.
+
 ### Browse and retrieve
 
 - `list_images` - list visible images newest first, one page at a time (`limit`, default 50; follow `next_offset`), as compact summaries with each image's `public_url`. `include_preview=true` adds a numbered contact sheet of the first 20 images on the page.
