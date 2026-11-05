@@ -79,8 +79,8 @@ change so the client refreshes its discovered tool catalog.
 - `ui/web/src/App.tsx` - sign-in pages, header, and section navigation.
 - `ui/web/src/api.ts` - the gateway's routes and the React Query hooks; changes apply on screen first and roll back if the server refuses them.
 - `ui/web/src/uploads.ts` - the upload queue, which keeps running when the dialog is closed.
-- `ui/web/src/lib.ts` - pure helpers for names, sizes, search, and paging.
-- `ui/web/src/components/` - `Gallery`, `ImageCard`, `PreviewDialog`, `UploadDialog`, `ConfirmDialog`, `Dialog`, `Pager`, `SearchBox`, and `Toasts`.
+- `ui/web/src/lib.ts` - pure helpers for names, sizes, search, paging, selections, and bulk edits.
+- `ui/web/src/components/` - `Gallery`, `ImageCard`, `BulkBar`, `BulkEditDialog`, `PreviewDialog`, `UploadDialog`, `ConfirmDialog`, `Dialog`, `Pager`, `SearchBox`, and `Toasts`.
 - `ui/web/src/styles.css` - the Luna visual system.
 - `ui/requirements.txt` - Python dependencies used by the UI container.
 - `ui/Dockerfile` - builds the UI container image.

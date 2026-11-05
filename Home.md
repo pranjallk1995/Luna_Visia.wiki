@@ -22,7 +22,7 @@ operations without repeatedly opening every original image.
 </p>
 
 The web interface lets you upload, search, view, favorite, download, hide,
-restore, and delete images. Image data, metadata, and AI models persist in Docker volumes,
+restore, and delete images, one at a time or as a selection. Image data, metadata, and AI models persist in Docker volumes,
 while sign-in-gated hidden images stay separate from normal galleries and searches.
 
 <p align="center">
@@ -64,10 +64,11 @@ through natural-language requests.
 ### Visible image library
 
 - Search filenames, AI captions, and tags without reopening original image files.
-- Browse natural-aspect thumbnails with six images per page and full-size viewing.
+- Browse 3:2 thumbnails with twelve images per page and full-size viewing.
 - Download individual images, or have an LLM package selected originals into a ZIP and return a short-lived download link.
 - Rename images safely while keeping filenames, metadata, and generated URLs synchronized.
 - Edit captions and tags without rerunning vision analysis.
+- Select many images in the web UI (**Select**, then click, shift-click a range, or **Select all**, across pages and searches) to favorite, unfavorite, hide, restore, or delete them together, or to correct them together: add and remove tags, find and replace text in descriptions, or give them all one description. Images that could not be changed are reported and stay selected.
 - Delete image files and their metadata together.
 
 ### Favorites and hidden images
