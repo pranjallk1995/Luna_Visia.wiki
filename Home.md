@@ -4,7 +4,7 @@
 ![Luna Sentia required](https://img.shields.io/badge/Luna_Sentia-required-111111?logo=ollama&logoColor=white)
 ![PostgreSQL in Luna Sentia](https://img.shields.io/badge/PostgreSQL-in_Luna_Sentia-4169E1?logo=postgresql&logoColor=white)
 ![NVIDIA GPU optional](https://img.shields.io/badge/NVIDIA_GPU-optional-76B900?logo=nvidia&logoColor=white)
-![Status: usable](https://img.shields.io/badge/Status-usable-2EA043)
+![Status: v1.2](https://img.shields.io/badge/Status-v1.2-2EA043)
 ## Generate, Manipulate, Search and Store images of your choice using LLMs
 
 > **Work in progress:** Luna Visia is a local-first and desktop-first image store and search under active development.
@@ -23,7 +23,7 @@ operations without repeatedly opening every original image.
 
 The web interface lets you upload, search, view, favorite, download, hide,
 restore, and delete images, one at a time or as a selection. Image data, metadata, and AI models persist in Docker volumes,
-while sign-in-gated hidden images stay separate from normal galleries and searches.
+while hidden images, behind your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia#hidden-items-pin), stay separate from normal galleries and searches.
 
 <p align="center">
   <img src="https://github.com/pranjallk1995/Luna_Visia/raw/main/docs/assets/luna-visia-image-view.png" alt="Luna Visia's full-size image view with the image's description, tags, and details" width="900">

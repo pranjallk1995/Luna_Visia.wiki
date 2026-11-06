@@ -88,7 +88,8 @@ Docker is not started automatically by repository setup or validation.
 Luna Sentia pulls the vision model; make sure `VISION_MODEL` is listed in
 Sentia's `SENTIA_MODELS`. Open Luna Visia at
 <http://127.0.0.1:18501>. After signing in,
-the Hidden Images tab opens directly without another password or PIN prompt.
+the Hidden Images tab asks for your hidden-items PIN, which you set once in Luna Sentia
+at `/pin` for Visia, Lexia, and Vibia.
 
 Check GPU use while analysis is active:
 
