@@ -63,6 +63,15 @@ published on a host port, and no API key or external image service is used.
 Visia does not wait for the model at startup: uploads made before Sentia has
 finished pulling it fail until the model is available.
 
+### Before changing the model
+
+Compare the new model with the current one on the whole gallery first:
+[`model_evaluations/`](https://github.com/pranjallk1995/Luna_Visia/blob/main/model_evaluations/README.md) captions every stored image with
+both, without writing to the database, and scores how well each caption matches its
+image in SigLIP 2's space, plus failures, tag counts, language and time. Run Luna
+Sentia's `model_checks/check_model.py` on the model before that; the full list of
+checks is in Sentia's [Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model).
+
 ## Metadata and search
 
 Every add, upload, or replacement is analyzed before it is committed. The generated caption, normalized tags, content hash, model name, and timestamps are stored in PostgreSQL. Deletion removes the file and its metadata consistently.
@@ -102,10 +111,20 @@ Stores the singleton optional public base URL used to generate immutable-ID imag
 
 The idempotent schema in `mcp/app/data/database.py` runs when the MCP service starts and applies additive upgrades for existing installations.
 
+## Models
+
+| Part | Model | Where it runs | Before changing it |
+| --- | --- | --- | --- |
+| Captions and tags | `VISION_MODEL` (default `qwen3-vl:8b-instruct`), 16k context | Sentia's Ollama, on the GPU | Compare it on every stored image with [`model_evaluations/`](https://github.com/pranjallk1995/Luna_Visia/blob/main/model_evaluations/README.md); afterwards `backfill_metadata` re-analyzes images made by another model |
+| Meaning search | SigLIP 2 (`google/siglip2-base-patch16-224`, `EMBEDDING_MODEL` in `mcp/app/core/config.py`) | Here, on the GPU only, in its own process | Pinned in the image; after a change `backfill_metadata` re-embeds every image made by another model |
+
+`VISION_MODEL` must be in Sentia's `SENTIA_MODELS`; Sentia's
+[Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model) lists every check to run first.
+
 ## The model outside Ollama
 
 Besides the models it calls through Ollama, Luna Visia runs one of its own, inside its
-backend: SigLIP 2 (`google/siglip2-base-patch16-224`), which turns every image and every search into an embedding for meaning search. It runs on the GPU only, loads on the first image or search, and stays loaded.
+backend: SigLIP 2 (`google/siglip2-base-patch16-224`), which turns every image and every search into an embedding for meaning search. It runs on the GPU only, in its own process, which loads on the first image or search and exits after `GPU_MODEL_IDLE_SECONDS` (120) unused, so the GPU is fully free again for Luna Sentia's resident chat model.
 
 Its calls never pass through [Luna Sentia's model monitor](https://github.com/pranjallk1995/Luna_Sentia#model-monitor), so the app counts them itself: whether the model is
 loaded and on which device, its calls, failures, and busy time since the app started,
