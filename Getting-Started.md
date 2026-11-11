@@ -19,7 +19,13 @@ To start Sentia and every Luna app together, with or without Compose Watch, use
 `../luna.sh start [--watch]`; see the
 [Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
 
-Create a private `.env`:
+> **On one machine, no `.env` is needed.** Every password and token has a localhost default
+> (`lunavisia-dev`, `lunavisia-dev-token-for-localhost-only`), and with no allowlist only Sentia's
+> owner may sign in. Clone this repository beside `Luna_Sentia` and run `./Luna_Sentia/luna.sh start`.
+> Set your own values, as below, before reaching Visia through a tunnel: `luna.sh` refuses a
+> public address that still uses a default.
+
+For a tunnel, create a private `.env`:
 
 ```dotenv
 # Must equal LUNAVISIA_DB_PASSWORD in Luna_Sentia/.env
@@ -39,7 +45,7 @@ openssl rand -hex 32
 `LUNAVISIA_COMPANION_TOKEN` is optional. When it is set, Luna Vita and Luna Vibia can store generated images here, such as food images and cover art. They send it as a bearer token to `POST /api/companion/images`, with one source (`image_url`, `content_base64`, or a chat `file`) plus an optional `name` and `tags`. Visia stores and captions the image, or returns the copy it already has for identical bytes, and answers with its stable `public_url`. Use one random value, set the same in all three apps' `.env` files. Leave it empty to turn the route off.
 
 `*` allows everyone with a Luna account; otherwise separate accounts with commas. `LUNAVISIA_PUBLIC_BASE_URL` is optional;
-`MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18000`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
+`MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18004`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
 leave it blank when stable public image URLs are not needed.
 
 ### Sign-in
@@ -66,10 +72,10 @@ docker compose up --build
 
 Open:
 
-- UI: <http://127.0.0.1:18501>
-- Service health: <http://127.0.0.1:18000/health>
-- Favicon and icons: <http://127.0.0.1:18000/favicon.ico> and `/icons/icon-{48,96,192,512}.png`; the 48 and 96 px icons are also embedded in the MCP `initialize` server info so connector clients such as Claude can show them.
-- MCP endpoint: <http://127.0.0.1:18000/mcp> (clients sign in; see Connecting an MCP client)
+- UI: <http://127.0.0.1:18505>
+- Service health: <http://127.0.0.1:18004/health>
+- Favicon and icons: <http://127.0.0.1:18004/favicon.ico> and `/icons/icon-{48,96,192,512}.png`; the 48 and 96 px icons are also embedded in the MCP `initialize` server info so connector clients such as Claude can show them.
+- MCP endpoint: <http://127.0.0.1:18004/mcp> (clients sign in; see Connecting an MCP client)
 
 The example keeps these development defaults:
 
@@ -80,14 +86,13 @@ The example keeps these development defaults:
 | Password | `lunavisia-dev` |
 | Database host inside Docker | `luna-sentia-db` |
 
-The API token and Google-account allowlist have no defaults and must be set in
-`.env` before Compose starts the application.
+The API token and Google-account allowlist default to localhost-only values (a dev token, and Sentia's owner alone); set your own before going public.
 
 Docker is not started automatically by repository setup or validation.
 
 Luna Sentia pulls the vision model; make sure `VISION_MODEL` is listed in
 Sentia's `SENTIA_MODELS`. Open Luna Visia at
-<http://127.0.0.1:18501>. After signing in,
+<http://127.0.0.1:18505>. After signing in,
 the Hidden Images tab asks for your hidden-items PIN, which you set once in Luna Sentia
 at `/pin` for Visia, Lexia, and Vibia.
 
