@@ -45,7 +45,7 @@ openssl rand -hex 32
 `LUNAVISIA_COMPANION_TOKEN` is optional. When it is set, Luna Vita and Luna Vibia can store generated images here, such as food images and cover art. They send it as a bearer token to `POST /api/companion/images`, with one source (`image_url`, `content_base64`, or a chat `file`) plus an optional `name` and `tags`. Visia stores and captions the image, or returns the copy it already has for identical bytes, and answers with its stable `public_url`. Use one random value, set the same in all three apps' `.env` files. Leave it empty to turn the route off.
 
 `*` allows everyone with a Luna account; otherwise separate accounts with commas. `LUNAVISIA_PUBLIC_BASE_URL` is optional;
-`MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18004`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
+`MCP_PUBLIC_URL` is optional and defaults to `http://localhost:18005`; set it to your public HTTPS origin when the server is exposed (plain HTTP is accepted only for localhost).
 leave it blank when stable public image URLs are not needed.
 
 ### Sign-in
@@ -73,9 +73,9 @@ docker compose up --build
 Open:
 
 - UI: <http://127.0.0.1:18505>
-- Service health: <http://127.0.0.1:18004/health>
-- Favicon and icons: <http://127.0.0.1:18004/favicon.ico> and `/icons/icon-{48,96,192,512}.png`; the 48 and 96 px icons are also embedded in the MCP `initialize` server info so connector clients such as Claude can show them.
-- MCP endpoint: <http://127.0.0.1:18004/mcp> (clients sign in; see Connecting an MCP client)
+- Service health: <http://127.0.0.1:18005/health>
+- Favicon and icons: <http://127.0.0.1:18005/favicon.ico> and `/icons/icon-{48,96,192,512}.png`; the 48 and 96 px icons are also embedded in the MCP `initialize` server info so connector clients such as Claude can show them.
+- MCP endpoint: <http://127.0.0.1:18005/mcp> (clients sign in; see Connecting an MCP client)
 
 The example keeps these development defaults:
 
