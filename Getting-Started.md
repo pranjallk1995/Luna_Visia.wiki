@@ -56,7 +56,7 @@ For a tunnel, create a private `.env`:
 ```dotenv
 # Must equal LUNAVISIA_DB_PASSWORD in Luna_Sentia/.env
 POSTGRES_PASSWORD=replace-with-a-private-database-password
-VISION_MODEL=qwen3-vl:8b-instruct
+VISION_MODEL=huihui_ai/qwen3-vl-abliterated:8b-instruct
 LUNAVISIA_PUBLIC_BASE_URL=
 LUNAVISIA_API_TOKEN=replace-with-a-random-value-of-at-least-32-characters
 LUNAVISIA_ALLOWED_EMAILS=*
