@@ -37,7 +37,7 @@ Luna Visia is also well suited to bulk image manipulation and editing workflows.
 Its MCP tools let an AI assistant find and act on groups of images while keeping
 the stored files and their searchable metadata synchronized.
 
-The main gallery provides filename search, pagination, AI-generated captions and
+The main gallery provides filename search, sorting (similarity, date, name, size), pagination, AI-generated captions and
 tags, full-size viewing, downloads, and deletion controls. Persisted Favorites
 provide a focused collection for images you return to often.
 
