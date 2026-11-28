@@ -7,7 +7,7 @@
 ![Status: v1.6](https://img.shields.io/badge/Status-v1.6-2EA043)
 ## Generate, Manipulate, Search and Store images of your choice using LLMs
 
-> **Work in progress:** Luna Visia is a local-first and desktop-first image store and search under active development.
+> Luna Visia is a local-first and desktop-first image store and search.
 
 Luna Visia is an AI-powered, private image library that runs locally. A local
 Ollama vision model, served by [Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia), analyzes every upload automatically, creates a concise caption and
@@ -23,7 +23,7 @@ operations without repeatedly opening every original image.
 
 The web interface lets you upload, search, view, favorite, download, hide,
 restore, and delete images, one at a time or as a selection. Image data, metadata, and AI models persist in Docker volumes,
-while hidden images, behind your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia#hidden-items-pin), stay separate from normal galleries and searches.
+while sign-in-gated hidden images stay separate from normal galleries and searches.
 
 <p align="center">
   <img src="https://github.com/pranjallk1995/Luna_Visia/raw/main/docs/assets/luna-visia-image-view.png" alt="Luna Visia's full-size image view with the image's description, tags, and details" width="900">
@@ -41,9 +41,9 @@ The main gallery provides filename search, sorting (similarity, date, name, size
 tags, full-size viewing, downloads, and deletion controls. Persisted Favorites
 provide a focused collection for images you return to often.
 
-Hidden Images uses the same Google sign-in as the rest of
-the UI and supports adding, viewing, downloading, restoring, searching, and
-deleting images separately.
+Hidden Images asks for your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia#hidden-items-pin) on top of the Google sign-in
+and supports adding, viewing, downloading, restoring, searching, and deleting
+images separately.
 
 Connect Luna Visia's `/mcp` endpoint to the ChatGPT app as a custom MCP server.
 Once connected, you can ask ChatGPT to search the vault, inspect image metadata,
@@ -74,7 +74,7 @@ through natural-language requests.
 ### Favorites and hidden images
 
 - Maintain a persisted Favorites collection for visible images.
-- Protect Hidden Images with the signed-in UI session.
+- Protect Hidden Images with the signed-in UI session and your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia#hidden-items-pin), which unlocks them until you leave the tab or stay idle for 10 minutes. While locked, hidden images' files and thumbnails are refused too.
 - Authenticate the UI's Hidden Images backend requests with a private service credential.
 - View, edit, download, restore, or permanently delete hidden images through authenticated routes.
 - Exclude hidden images from public galleries, searches, previews, URLs, and MCP tools.
@@ -84,7 +84,7 @@ through natural-language requests.
 - Run MCP/API and the web UI as one local Docker Compose stack, using the PostgreSQL, Ollama, and Adminer services from Luna Sentia.
 - Expose searchable image operations to compatible assistants through Streamable HTTP MCP.
 - Keep Ollama and PostgreSQL private to the shared Docker network while binding UI and MCP ports to localhost.
-- Use an optional NVIDIA GPU for vision analysis (configured in Luna Sentia), with a slower CPU fallback.
+- Use an optional NVIDIA GPU for vision analysis (configured in Luna Sentia), with a slower CPU fallback. SigLIP 2 image embeddings run on the GPU only; without one, `backfill_metadata` adds them later.
 
 ## In this wiki
 

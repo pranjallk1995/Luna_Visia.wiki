@@ -9,3 +9,4 @@ Use [Adminer in Luna Sentia](https://github.com/pranjallk1995/Luna_Sentia#databa
 - Username: `lunavisia`
 - Password: your `POSTGRES_PASSWORD`, or `lunavisia-dev` when unset
 - Database: `lunavisia`
+

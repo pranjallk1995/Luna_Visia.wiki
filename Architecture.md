@@ -43,7 +43,8 @@ play music, dim the lights or find a photo from the chat.
 | HTTP and MCP | FastMCP + Starlette routes | Assistant tools plus UI-facing image, metadata, Favorites, and hidden-vault endpoints |
 | Image service | Python + Pillow | Validated ingestion, previews, ZIP delivery, safe file operations, and metadata coordination |
 | Vision | Ollama in Luna Sentia | Local caption and tag generation with `huihui_ai/qwen3-vl-abliterated:8b-instruct` by default |
-| Database | PostgreSQL 17 in Luna Sentia (`luna-sentia-db`) | Metadata, full-text search indexes, Favorites, hidden state, configuration, and credential hashes |
+| Image embeddings | SigLIP 2 (`google/siglip2-base-patch16-224`) in the MCP container, GPU only | 768-number embeddings for similarity ordering, other apps, and future search; not served by Ollama |
+| Database | PostgreSQL 17 in Luna Sentia (`luna-sentia-db`) | Metadata, SigLIP embeddings (pgvector), full-text search indexes, Favorites, hidden state, configuration, and credential hashes |
 | Storage | Docker volumes | Original images; the database and Ollama models live in Luna Sentia's volumes |
 | Database UI | Adminer in Luna Sentia | Local inspection of every Luna app's database on `luna-sentia-db` |
 | Network | `luna_sentia_network` (external) | Shared private network created by Luna Sentia; services use project-specific aliases |
@@ -55,6 +56,7 @@ React UI (through its gateway) or MCP client
         -> Luna Visia MCP/API
         -> image volume + PostgreSQL metadata
         -> Luna Sentia Ollama (luna-sentia-ollama) when image content changes
+        -> SigLIP 2 in the MCP container (GPU) when image content changes
 ```
 
 The UI reads original images from `image_data` as read-only. All mutations go through the MCP/API service so file and database changes remain coordinated.
@@ -228,3 +230,23 @@ Everyone starts with the images the owner has chosen, as their own copy in their
 The owner chooses with the `set_starter_images` MCP tool. Everyone gets chosen images straight away, including people who joined earlier.
 
 In the code, `mcp/app/core/tenancy.py` holds who the current request or job acts for, `mcp/app/data/tenants.py` creates and removes each person's schema, and `mcp/app/transport/luna_mcp.py` checks connector tokens and the private token on `/api/` routes. Code that does not say who it acts for raises `NoUserError` rather than reading anyone's data.
+
+### Starter pack
+
+A fresh install begins with 215 AI-generated images: dishes, drinks, rooms, city skylines, the Luna app icons, and Luna Vibia's cover art. On its first start, Visia downloads them from this repository's [`starter-pack-v1` release](https://github.com/pranjallk1995/Luna_Visia/releases/tag/starter-pack-v1) (about 470 MB) and adds them to the owner's gallery as starter images, so everyone who signs in gets them too. They arrive with their captions, tags and SigLIP 2 embeddings, so search and meaning search work at once, without the vision model looking at each one. The gallery is usable meanwhile.
+
+- It loads once. An install that already had images when it first started with this version never loads it, and neither does one that has loaded it before, even after the images are deleted.
+- A download that fails is tried again, up to ten times a minute apart, then on the next start.
+- Set `LUNAVISIA_STARTER_PACK_URL` blank in `.env` to start with an empty gallery, or point it at a pack of your own.
+
+The pack holds the owner's starter images that Visia found AI-made (tagged `ai info`) or that are cover art; any other starter image, such as a photo of a person, stays out, because the pack is public. To make one from your own starter images:
+
+```bash
+docker compose exec mcp python -m app.services.starter_pack export /data/downloads/luna-visia-starter-pack.zip
+docker compose cp mcp:/data/downloads/luna-visia-starter-pack.zip .
+```
+
+The code is in `mcp/app/services/starter_pack.py`.
+
+In the code, `mcp/app/core/tenancy.py` holds who the current request or job acts for, `mcp/app/data/tenants.py` creates and removes each person's schema, and `mcp/app/transport/luna_mcp.py` checks connector tokens and the private token on `/api/` routes. Code that does not say who it acts for raises `NoUserError` rather than reading anyone's data.
+
