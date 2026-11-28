@@ -5,7 +5,7 @@
 ![Luna ecosystem architecture](https://github.com/pranjallk1995/Luna_Visia/raw/main/docs/assets/luna-ecosystem.svg)
 
 <!-- luna-models:start -->
-**Which app uses which model.** All of them run on Luna Sentia, which keeps Socia's chat model on the GPU and lets the others visit; see its [Models](https://github.com/pranjallk1995/Luna_Sentia#models) and [Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model).
+**Which app uses which model.** All of them run on Luna Sentia, which keeps Socia's chat model on the GPU and lets the others visit; see its [Models](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#models) and [Changing a model](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#changing-a-model).
 
 | Model | Served by | Used by | Before changing it |
 | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ Compare the new model with the current one on the whole gallery first:
 both, without writing to the database, and scores how well each caption matches its
 image in SigLIP 2's space, plus failures, tag counts, language and time. Run Luna
 Sentia's `model_checks/check_model.py` on the model before that; the full list of
-checks is in Sentia's [Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model).
+checks is in Sentia's [Changing a model](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#changing-a-model).
 
 ## Metadata and search
 
@@ -197,14 +197,14 @@ The idempotent schema in `mcp/app/data/database.py` runs when the MCP service st
 | Meaning search | SigLIP 2 (`google/siglip2-base-patch16-224`, `EMBEDDING_MODEL` in `mcp/app/core/config.py`) | Here, on the GPU only, in its own process | Pinned in the image; after a change `backfill_metadata` re-embeds every image made by another model |
 
 `VISION_MODEL` must be in Sentia's `SENTIA_MODELS`; Sentia's
-[Changing a model](https://github.com/pranjallk1995/Luna_Sentia#changing-a-model) lists every check to run first.
+[Changing a model](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#changing-a-model) lists every check to run first.
 
 ## The model outside Ollama
 
 Besides the models it calls through Ollama, Luna Visia runs one of its own, inside its
 backend: SigLIP 2 (`google/siglip2-base-patch16-224`), which turns every image and every search into an embedding for meaning search. It runs on the GPU only, in its own process, which loads on the first image or search and exits after `GPU_MODEL_IDLE_SECONDS` (120) unused, so the GPU is fully free again for Luna Sentia's resident chat model.
 
-Its calls never pass through [Luna Sentia's model monitor](https://github.com/pranjallk1995/Luna_Sentia#model-monitor), so the app counts them itself: whether the model is
+Its calls never pass through [Luna Sentia's model monitor](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#model-monitor), so the app counts them itself: whether the model is
 loaded and on which device, its calls, failures, and busy time since the app started,
 and the GPU memory this process holds (from torch, since WSL cannot split VRAM by
 process). `GET /api/models` reports them, for the owner only, and the monitor's **Inside
@@ -212,7 +212,7 @@ the apps** card asks every ten seconds.
 
 ## Users and separate storage
 
-Each person signs in with Google and has their own space in Luna Visia: the schema `u_<id>` in the `lunavisia` database, and the folder `u_<id>` in the `luna_visia_image_data` volume. It is created the first time they use the app. The owner adds, disables, and deletes people at Luna Sentia's `/admin`, and can hide this app from everyone else there; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia#users-and-separate-storage).
+Each person signs in with Google and has their own space in Luna Visia: the schema `u_<id>` in the `lunavisia` database, and the folder `u_<id>` in the `luna_visia_image_data` volume. It is created the first time they use the app. The owner adds, disables, and deletes people at Luna Sentia's `/admin`, and can hide this app from everyone else there; see [Users and separate storage](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#users-and-separate-storage).
 
 ### Connecting an MCP client
 

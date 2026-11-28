@@ -41,7 +41,7 @@ The main gallery provides filename search, sorting (similarity, date, name, size
 tags, full-size viewing, downloads, and deletion controls. Persisted Favorites
 provide a focused collection for images you return to often.
 
-Hidden Images asks for your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia#hidden-items-pin) on top of the Google sign-in
+Hidden Images asks for your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#hidden-items-pin) on top of the Google sign-in
 and supports adding, viewing, downloading, restoring, searching, and deleting
 images separately.
 
@@ -74,7 +74,7 @@ through natural-language requests.
 ### Favorites and hidden images
 
 - Maintain a persisted Favorites collection for visible images.
-- Protect Hidden Images with the signed-in UI session and your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia#hidden-items-pin), which unlocks them until you leave the tab or stay idle for 10 minutes. While locked, hidden images' files and thumbnails are refused too.
+- Protect Hidden Images with the signed-in UI session and your [hidden-items PIN](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#hidden-items-pin), which unlocks them until you leave the tab or stay idle for 10 minutes. While locked, hidden images' files and thumbnails are refused too.
 - Authenticate the UI's Hidden Images backend requests with a private service credential.
 - View, edit, download, restore, or permanently delete hidden images through authenticated routes.
 - Exclude hidden images from public galleries, searches, previews, URLs, and MCP tools.

@@ -14,7 +14,7 @@ Visia. Once both are up, it deletes the images their new ones replaced. Open
 <http://localhost:18505> and sign in as Sentia's owner with one click. To run your
 local code instead, use `./Luna_Sentia/luna.sh start --build visia`. Before giving Visia a
 public address, set your own secrets as described in [Start](https://github.com/pranjallk1995/Luna_Visia/wiki/Getting-Started#start). Every option of
-`luna.sh` is in [Start everything](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
+`luna.sh` is in [Start everything](https://github.com/pranjallk1995/Luna_Sentia/wiki/Getting-Started#start-everything).
 
 <p align="center">
   <a href="https://github.com/pranjallk1995/Luna_Sentia/blob/main/assets/luna-sh-demo.mp4"><img src="https://raw.githubusercontent.com/pranjallk1995/Luna_Sentia/main/assets/luna-sh-demo.webp" alt="A terminal running luna.sh: starting Sentia and every app, showing one app's containers, stopping and starting Lumia alone, listing every app's containers, then watching Lumia while a saved file syncs and restarts its UI" width="900"></a>
@@ -46,11 +46,11 @@ docker compose run --rm postgres-init   # creates the lunavisia role and databas
 docker compose ps                       # postgres and ollama must show (healthy)
 ```
 
-See [Is Sentia healthy?](https://github.com/pranjallk1995/Luna_Sentia#is-sentia-healthy) if they do not.
+See [Is Sentia healthy?](https://github.com/pranjallk1995/Luna_Sentia/wiki/Getting-Started#is-sentia-healthy) if they do not.
 
 To start Sentia and every Luna app together, with or without Compose Watch, use
 `../luna.sh start [--watch]`; see the
-[Sentia README](https://github.com/pranjallk1995/Luna_Sentia#start-everything).
+[Sentia README](https://github.com/pranjallk1995/Luna_Sentia/wiki/Getting-Started#start-everything).
 
 A fresh clone needs no `.env`: `luna.sh start` runs Visia with localhost defaults, where only Luna Sentia's owner may use it and the UI-to-backend token is `lunavisia-dev-token-for-localhost-only`. Set your own values before giving it a public (https) address; `luna.sh start` refuses a public app that still uses the default token.
 
@@ -92,7 +92,7 @@ Visia needs no Google client of its own. Set in `.env`:
   (the default) for Sentia's owner only, `*` for everyone, or a comma-separated list. The owner always may. Checked after Sentia confirms who is signed in.
 
 Sentia's auth service must be healthy before Visia can sign anyone in; see
-[Single sign-on](https://github.com/pranjallk1995/Luna_Sentia#single-sign-on) for its setup.
+[Single sign-on](https://github.com/pranjallk1995/Luna_Sentia/wiki/Architecture#single-sign-on) for its setup.
 
 Start Luna Visia:
 
