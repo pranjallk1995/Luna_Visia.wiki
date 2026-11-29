@@ -50,7 +50,9 @@ Images whose embedded metadata says generative AI made them get the `ai info` ta
 
 Hidden Images routes are UI-only. Like every `/api/` route except public, download,
 and upload links, they need the private `LUNAVISIA_API_TOKEN` and name the person in
-`X-Luna-User`. Hidden images are not exposed as MCP tools.
+`X-Luna-User`. Hidden images are not exposed as MCP tools. The one way in from another app is
+write-only: Luna Socia adds a chat picture with `POST /api/companion/hidden-images` and the companion
+token, and gets back no link (see [Getting started](Getting-Started)).
 
 The web UI's bulk actions send at most 100 images per request to `POST /api/images/delete`, `/api/images/metadata`, `/api/hidden/delete`, and `/api/hidden/images/metadata`. Each image is applied on its own: results come back under `removed` or `updated`, and per-image errors under `failed`. Favorites, hiding, and restoring reuse `POST /api/favorites` and `/api/hidden/hide` and `/restore`. Downloading a selection is the gateway's own `POST /app/download` (a form field `names`, a JSON list), which reads the files from the vault and answers with a ZIP.
 

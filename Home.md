@@ -78,6 +78,8 @@ through natural-language requests.
 - Authenticate the UI's Hidden Images backend requests with a private service credential.
 - View, edit, download, restore, or permanently delete hidden images through authenticated routes.
 - Exclude hidden images from public galleries, searches, previews, URLs, and MCP tools.
+- Take pictures in from Luna Socia's chat straight into Hidden Images (the lock beside a picture there), tagged
+  `luna socia`. That route only adds: it never returns a link or reads hidden images back.
 
 ### Local AI and assistant access
 
