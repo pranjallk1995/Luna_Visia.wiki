@@ -77,7 +77,8 @@ Luna Socia uses the same token to keep a chat picture among the owner's hidden i
 the chat). It sends `POST /api/companion/hidden-images` with the picture as `content_base64`, an optional `name`, and
 `tags`. The image goes straight into the Hidden Vault, never visible for a moment, and the answer is only its
 `status`, `name`, `caption` and `tags`: no link, and nothing reads hidden images back this way. Bytes already hidden
-come back as that image (`"duplicate"`); a visible copy of the same bytes stays visible, and a hidden one is added.
+come back as that image (`"duplicate"`), and so does the same picture saved differently (resized, re-compressed);
+a visible copy stays visible, and a hidden one is added.
 
 `*` allows everyone with a Luna account; otherwise separate accounts with commas. `LUNAVISIA_PUBLIC_BASE_URL` is optional;
 `UI_PUBLIC_URL` is the address of the web UI, which the `get_ui_link` tool gives out.

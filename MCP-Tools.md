@@ -16,6 +16,11 @@ Luna Visia exposes these tools to connected MCP clients:
 ### Add and modify images
 
 - `upload_image` - add an image from exactly one source: `file` (a chat attachment; declared through ChatGPT's `openai/fileParams`), `image_url` (public HTTPS or data URL), or `content_base64` (small images only; wrapped, unpadded, URL-safe, and data-URL Base64 are accepted). `name` is optional: the extension is corrected to the detected format, taken names get a `_2` suffix, and an exact duplicate of a visible image returns `status: "duplicate"` instead of a second copy.
+- `check_image_exists` - whether an image is already stored, from the same one source as `upload_image`. `same`
+  lists stored images that are this picture: `identical bytes`, or the `same picture, saved differently` (resized,
+  re-compressed, brightened), found by a pixel hash; `exists` is true when there is any. `alike` lists up to five
+  others that only look like it (a crop, another shot of the same scene) by SigLIP 2 similarity of 0.93 or more,
+  to judge from their captions. Only visible images are checked.
 - `create_upload_link` - return a single-use HTTPS link (15 minutes) that accepts a raw or multipart (`file`) POST. Use it from agents with a shell or code sandbox, since LLMs cannot emit megabytes of Base64.
 - `add_image` - add a small image from Base64 (same handling as `upload_image`).
 - `modify_image` - replace a visible image from `file`, `image_url`, or `content_base64` and refresh its metadata.

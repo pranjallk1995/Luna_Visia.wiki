@@ -118,6 +118,23 @@ returns `{query, normalized_query, count, results[]}`, where each result contain
 
 Run or resume an idempotent metadata backfill through the MCP `backfill_metadata` tool after importing images outside the normal ingestion flow.
 
+## Telling copies apart
+
+Each image keeps a 256-bit pixel hash (`pixel_hash`): a 16x16 difference hash of its greyscale, which says
+for each pixel whether the next one is brighter. The same picture resized, re-compressed, brightened or
+refitted to 3:2 keeps nearly the same hash. Measured on the owner's library on 29 November 2026:
+
+| Pair | SigLIP 2 cosine | Pixel-hash bits that differ (of 256) |
+| --- | --- | --- |
+| A copy: JPEG quality 50, half or quarter size, 25% brighter, 3:2 fit | 0.935 to 0.999 | at most 8 |
+| A copy cropped by 10% | 0.905 to 0.99 | about 127 |
+| The closest different images (31,878 pairs) | up to 0.974 | 18 or more |
+
+So the hash decides the same picture (12 bits or fewer), and the embedding only lists look-alikes (0.93 or
+more), such as a crop, for a person or an assistant to judge. A flat image (a plain colour, a blank page)
+has a hash of almost all zeros that other flat images share, so it counts only when its bytes are identical.
+Images stored before the hash existed get it the first time a check needs it (`core/copies.py`).
+
 ## Data model
 
 ### Database diagram
