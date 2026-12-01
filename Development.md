@@ -110,3 +110,12 @@ change so the client refreshes its discovered tool catalog.
 - `mcp/Dockerfile` - builds the MCP container image.
 
 The dark theme is in `ui/web/src/styles.css`. Stop the stack with `docker compose down`; named volumes remain.
+
+## Code quality
+
+[Luna Sentia's SonarQube](https://github.com/pranjallk1995/Luna_Sentia/wiki/Operations#sonarqube-code-quality)
+analyses this repository as the project `luna-visia`: each night, and through GitHub Actions on every push to `main`
+(`.github/workflows/sonar-scan.yml`, which calls Sentia's shared workflow). Each analysis runs the tests under coverage
+in the app's own images first, so the dashboard shows test coverage beside bugs, vulnerabilities and code smells. Run
+it by hand from the **Actions** tab, or locally with `./Luna_Sentia/luna.sh sonar visia`.
+
