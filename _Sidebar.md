@@ -15,7 +15,7 @@
 - [Luna Fiora](https://github.com/pranjallk1995/Luna_Fiora/wiki)
 - [Luna Lexia](https://github.com/pranjallk1995/Luna_Lexia/wiki)
 - [Luna Vibia](https://github.com/pranjallk1995/Luna_Vibia/wiki)
-- [Luna Eurekia](https://github.com/pranjallk1995/Luna_Eurekia)
+- [Luna Eurekia](https://github.com/pranjallk1995/Luna_Eurekia/wiki)
 - [Luna Socia](https://github.com/pranjallk1995/Luna_Socia/wiki)
 - [Luna Unia](https://github.com/pranjallk1995/Luna_Unia/wiki)
 
