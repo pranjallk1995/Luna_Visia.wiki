@@ -55,6 +55,7 @@ through natural-language requests.
 ### AI-assisted image ingestion
 
 - Upload images through the web UI or MCP tools.
+- Draw new ones: the **Draw** button beside Upload takes a description and a shape (landscape 3:2, square or portrait 2:3); Luna Sentia's image model draws it on this machine's GPU, in one to four minutes, in the background, and the picture joins the library like an upload. `draw_image` does it in chat; it needs Luna Sentia 2.3.0 or later.
 - Generate a concise caption and normalized searchable tags with the local Ollama vision model.
 - Run the vision model, the embedded-provenance check and the SigLIP 2 embedding as parallel branches of a LangGraph graph (`mcp/app/services/analysis_graph.py`) that then adds the `ai modified` and `ai info` system tags.
 - Preserve the content hash, source size, analysis model, timestamps, and optional public URL in PostgreSQL.

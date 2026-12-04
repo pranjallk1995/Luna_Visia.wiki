@@ -22,6 +22,7 @@ Luna Visia exposes these tools to connected MCP clients:
   others that only look like it (a crop, another shot of the same scene) by SigLIP 2 similarity of 0.93 or more,
   to judge from their captions. Only visible images are checked.
 - `create_upload_link` - return a single-use HTTPS link (15 minutes) that accepts a raw or multipart (`file`) POST. Use it from agents with a shell or code sandbox, since LLMs cannot emit megabytes of Base64.
+- `draw_image` - have Luna Sentia's image model draw a new image on this machine from a detailed `prompt`, in a `shape` (`landscape` 3:2, `square`, `portrait` 2:3), stored under `name` or words from the prompt, then captioned and tagged like an upload. `get_image_drawing` says how it is going and gives the stored image.
 - `add_image` - add a small image from Base64 (same handling as `upload_image`).
 - `modify_image` - replace a visible image from `file`, `image_url`, or `content_base64` and refresh its metadata.
 - `rename_image` - safely rename a visible image file and its metadata without re-running vision analysis; its immutable image ID and public URL remain unchanged.
