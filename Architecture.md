@@ -22,7 +22,8 @@
 
 Every Luna app but Luna Socia is a React UI plus a FastMCP service on Luna Sentia's
 `luna_sentia_network`; Socia, the owner's chat with Luna, is one service with no MCP
-server of its own. Each app's data lives in Sentia's PostgreSQL, people sign in through Sentia's
+server of its own. Each app's data lives in Sentia's PostgreSQL (Lexia's documents and their extracted details in
+Sentia's Neo4j graph), people sign in through Sentia's
 `auth`, and model calls go through Sentia's model monitor, which times each one, samples
 the GPU and keeps Socia's chat model resident, to its Ollama. Socia's pictures come from
 Sentia's image service (Qwen-Image 2.1 with diffusers), which takes turns with Ollama on the GPU. Visia's SigLIP 2, Vibia's CLAP
