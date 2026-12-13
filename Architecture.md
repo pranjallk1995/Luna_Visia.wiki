@@ -36,7 +36,7 @@ for the other apps, on port 42069: it checks which Luna stacks are running and o
 one with the shared sign-in. Luna Scientia keeps
 chapters of AI conversations: a LangGraph workflow asks the assistant for each part over MCP, and
 Sentia's embedding model makes them searchable by meaning. The purple line is the mood and beats of the track Vibia
-plays, which Lumia's lights follow. The green line is Socia using the other apps' MCP tools (Scientia's not yet)
+plays, which Lumia's lights follow. The green line is Socia using the other apps' MCP tools
 and Sentia's, as the owner: it signs in to them with OAuth like any MCP client, so Luna can
 play music, dim the lights or find a photo from the chat.
 
