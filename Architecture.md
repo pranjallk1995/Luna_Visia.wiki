@@ -254,7 +254,7 @@ In the code, `mcp/app/core/tenancy.py` holds who the current request or job acts
 
 ### Starter pack
 
-A fresh install begins with 215 AI-generated images: dishes, drinks, rooms, city skylines, the Luna app icons, and Luna Vibia's cover art. On its first start, Visia downloads them from this repository's [`starter-pack-v1` release](https://github.com/pranjallk1995/Luna_Visia/releases/tag/starter-pack-v1) (about 470 MB) and adds them to the owner's gallery as starter images, so everyone who signs in gets them too. They arrive with their captions, tags and SigLIP 2 embeddings, so search and meaning search work at once, without the vision model looking at each one. The gallery is usable meanwhile.
+A fresh install begins with 191 AI-generated images: dishes, drinks, rooms, city skylines and the Luna app icons; Luna Vibia's starter pack brings its cover art. On its first start, Visia downloads them from this repository's [`starter-pack-v2` release](https://github.com/pranjallk1995/Luna_Visia/releases/tag/starter-pack-v2) (about 440 MB) and adds them to the owner's gallery as starter images, so everyone who signs in gets them too. They arrive with their captions, tags and SigLIP 2 embeddings, so search and meaning search work at once, without the vision model looking at each one. The gallery is usable meanwhile.
 
 - It loads once. An install that already had images when it first started with this version never loads it, and neither does one that has loaded it before, even after the images are deleted.
 - A download that fails is tried again, up to ten times a minute apart, then on the next start.
